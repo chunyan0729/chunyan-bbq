@@ -18,10 +18,12 @@ export default function EventsSection() {
         className="pointer-events-none absolute -right-24 top-10 font-latin text-[28vw] leading-none text-[#e62314]/10 select-none"
         style={{ transform: `rotate(${p * 40}deg) translateY(${(p - 0.5) * 60}px)` }}
       >
-        24H
+        {lang === 'zh' ? '通宵' : '24H'}
       </div>
 
-      <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">EVENTS</p>
+      <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">
+        {lang === 'zh' ? '约烤' : 'EVENTS'}
+      </p>
       <h2
         className="font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3] mb-4"
         style={{
@@ -63,7 +65,7 @@ export default function EventsSection() {
                 </p>
               </div>
               <span className="text-[10px] tracking-[0.25em] uppercase text-white/30 group-hover:text-[#ff4d1a] font-latin">
-                BOOK →
+                {lang === 'zh' ? '预约 →' : 'BOOK →'}
               </span>
             </a>
           )

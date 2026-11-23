@@ -42,22 +42,30 @@ export default function ReserveSection() {
 
       <div className="relative grid lg:grid-cols-2 gap-14 items-start">
         <div style={{ opacity: wipe, transform: `translateY(${(1 - wipe) * 50}px)` }}>
-          <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">RESERVE</p>
+          <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">
+            {lang === 'zh' ? '预约' : 'RESERVE'}
+          </p>
           <h2 className="font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3] mb-4">
             {t.bookTitle}
           </h2>
           <p className="text-sm text-[#f5e6d3]/55 font-body mb-8">{t.bookSub}</p>
           <div className="space-y-4 text-sm text-[#f5e6d3]/70 font-body">
             <div>
-              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">Location</div>
+              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">
+                {lang === 'zh' ? '地点' : 'Location'}
+              </div>
               {t.location}
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">Hours</div>
+              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">
+                {lang === 'zh' ? '营业' : 'Hours'}
+              </div>
               {t.hours}
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">Social</div>
+              <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1 font-latin">
+                {lang === 'zh' ? '社交' : 'Social'}
+              </div>
               <a className="text-[#ff4d1a] hover:underline" href="https://www.douyin.com/" target="_blank" rel="noreferrer">
                 {t.social}
               </a>

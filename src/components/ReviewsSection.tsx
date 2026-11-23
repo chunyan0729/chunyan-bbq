@@ -10,7 +10,7 @@ export default function ReviewsSection() {
     <section id="reviews" className="relative py-28 md:py-36 bg-[#0B0604] overflow-hidden">
       <div className="px-6 md:px-12 lg:px-16 mb-12">
         <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">
-          REVIEWS · TICKER
+          {lang === 'zh' ? '评价 · 滚动' : 'REVIEWS · TICKER'}
         </p>
         <h2 className="font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3] mb-4">
           {t.reviewsTitle}

@@ -4,7 +4,7 @@ import { useApp } from '@/context'
 import { useScrollProgress } from '@/hooks/useScrollProgress'
 
 export default function ClosingSection() {
-  const { t } = useApp()
+  const { t, lang } = useApp()
   const ref = useRef<HTMLElement>(null)
   const { p } = useScrollProgress(ref)
   const reveal = Math.max(0, Math.min(1, (p - 0.1) / 0.4))
@@ -82,7 +82,7 @@ export default function ClosingSection() {
             </a>
           </div>
           <div className="text-right mt-4 md:mt-0 text-[10px] tracking-[0.2em] uppercase text-white/20 font-latin">
-            © {t.brand} MMXXVI
+            © {t.brand} {lang === 'zh' ? '二〇二六' : 'MMXXVI'}
           </div>
         </div>
       </div>

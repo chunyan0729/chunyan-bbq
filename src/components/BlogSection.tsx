@@ -29,7 +29,7 @@ export default function BlogSection() {
       />
 
       <p className="relative text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin z-10">
-        JOURNAL
+        {lang === 'zh' ? '动态' : 'JOURNAL'}
       </p>
       <h2 className="relative z-10 font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3] mb-4">
         {t.blogTitle}

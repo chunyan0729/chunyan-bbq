@@ -2,12 +2,12 @@ import * as THREE from "three";
 
 const SESSION_MAX = 30 * 60;
 const WEAPONS = {
-  sidearm: { id: "sidearm", name: "SIDEARM", cost: 0, damage: 14, fireRate: 0.28, color: 0xc4a574, desc: "Starter pistol" },
-  smg: { id: "smg", name: "VECTOR SMG", cost: 10, damage: 9, fireRate: 0.07, color: 0x8fb36a, desc: "First upgrade · ~10 kills" },
-  shotgun: { id: "shotgun", name: "BREACHER", cost: 18, damage: 11, fireRate: 0.55, pellets: 6, spread: 0.12, color: 0xc44b3a, desc: "Pellet shredder" },
-  rifle: { id: "rifle", name: "CARBINE", cost: 28, damage: 28, fireRate: 0.14, color: 0x6aa3c4, desc: "Hard hits" },
-  lmg: { id: "lmg", name: "SAW", cost: 42, damage: 18, fireRate: 0.05, color: 0xd9772a, desc: "High volume" },
-  rail: { id: "rail", name: "RAIL SPIKE", cost: 60, damage: 70, fireRate: 0.7, color: 0xd4e4ff, desc: "Titan punch" },
+  sidearm: { id: "sidearm", name: "手枪", cost: 0, damage: 14, fireRate: 0.28, color: 0xc4a574, desc: "初始配枪" },
+  smg: { id: "smg", name: "冲锋枪", cost: 10, damage: 9, fireRate: 0.07, color: 0x8fb36a, desc: "第一把升级 · 约十次击杀" },
+  shotgun: { id: "shotgun", name: "霰弹枪", cost: 18, damage: 11, fireRate: 0.55, pellets: 6, spread: 0.12, color: 0xc44b3a, desc: "散弹撕裂" },
+  rifle: { id: "rifle", name: "卡宾枪", cost: 28, damage: 28, fireRate: 0.14, color: 0x6aa3c4, desc: "单发重击" },
+  lmg: { id: "lmg", name: "机枪", cost: 42, damage: 18, fireRate: 0.05, color: 0xd9772a, desc: "持续倾泻" },
+  rail: { id: "rail", name: "磁轨钉", cost: 60, damage: 70, fireRate: 0.7, color: 0xd4e4ff, desc: "泰坦一击" },
 };
 const SHOP_ORDER = ["sidearm", "smg", "shotgun", "rifle", "lmg", "rail"];
 const ZTYPES = {
@@ -158,23 +158,23 @@ function updateHud() {
   const left = Math.max(0, SESSION_MAX - playTime);
   el.hp.style.width = `${clamp((player.hp / player.maxHp) * 100, 0, 100)}%`;
   el.weapon.textContent = w.name;
-  el.dmg.textContent = `DMG ${w.damage}${w.pellets ? ` ×${w.pellets}` : ""}`;
+  el.dmg.textContent = `伤害 ${w.damage}${w.pellets ? ` ×${w.pellets}` : ""}`;
   el.gold.textContent = String(gold);
   el.shopGold.textContent = String(gold);
-  el.kills.textContent = `${kills} kills`;
+  el.kills.textContent = `击杀 ${kills}`;
   el.time.textContent = formatTime(left);
   el.time.style.color = left <= 60 ? "#c44b3a" : left <= 180 ? "#d9772a" : "";
-  if (boss && boss.hp > 0) el.obj.textContent = `TITAN SPIKE — ${Math.ceil(boss.hp)} HP (optional)`;
+  if (boss && boss.hp > 0) el.obj.textContent = `泰坦钉 — ${Math.ceil(boss.hp)} 点生命（可选）`;
   else {
     const thr = threatLevel();
     el.obj.textContent =
       thr < 0.55
-        ? "Endless — farm ~10 gold for VECTOR SMG"
+        ? "无尽模式 · 攒约 10 金币换冲锋枪"
         : thr < 1.2
-          ? "Packs thickening — upgrade at Armory"
+          ? "尸群变密 · 去军火库升级"
           : thr < 2.2
-            ? "Heavy waves — survive to 30:00"
-            : "Peak outbreak — hold the line";
+            ? "重压波次 · 撑到 30:00"
+            : "爆发顶点 · 守住防线";
   }
   shopHint.classList.toggle("hidden", !nearShop || state === "shop");
 }
@@ -186,12 +186,12 @@ function renderShop() {
     const has = owned.has(id);
     const row = document.createElement("div");
     row.className = "shop-item";
-    row.innerHTML = `<div><h3>${def.name}</h3><div class="meta">DMG ${def.damage}${def.pellets ? ` ×${def.pellets}` : ""} · ${(1 / def.fireRate).toFixed(1)}/s — ${def.desc}</div></div><div><div class="price">${has ? "OWNED" : def.cost + " GOLD"}</div></div>`;
+    row.innerHTML = `<div><h3>${def.name}</h3><div class="meta">伤害 ${def.damage}${def.pellets ? ` ×${def.pellets}` : ""} · ${(1 / def.fireRate).toFixed(1)}/秒 — ${def.desc}</div></div><div><div class="price">${has ? "已拥有" : def.cost + " 金币"}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn " + (has ? "owned" : "buy");
     if (has) {
-      btn.textContent = weaponId === id ? "EQUIPPED" : "EQUIP";
+      btn.textContent = weaponId === id ? "已装备" : "装备";
       btn.disabled = weaponId === id;
       btn.onclick = () => {
         weaponId = id;
@@ -200,7 +200,7 @@ function renderShop() {
         updateHud();
       };
     } else {
-      btn.textContent = "BUY";
+      btn.textContent = "购买";
       btn.disabled = gold < def.cost;
       btn.onclick = () => {
         if (gold < def.cost) return;
@@ -246,7 +246,7 @@ function endTimeUp() {
   state = "win";
   document.exitPointerLock?.();
   closeShopQuiet();
-  el.winStats.textContent = `Survived 30:00 · Gold: ${gold} · Kills: ${kills}`;
+  el.winStats.textContent = `撑过 30:00 · 金币 ${gold} · 击杀 ${kills}`;
   overlay.classList.remove("hidden");
   showOnly(winP);
   hud.classList.add("hidden");
@@ -256,7 +256,7 @@ function endLose() {
   state = "lose";
   document.exitPointerLock?.();
   closeShopQuiet();
-  el.loseStats.textContent = `Time ${formatTime(playTime)} / 30:00 · Gold: ${gold} · Kills: ${kills}`;
+  el.loseStats.textContent = `时间 ${formatTime(playTime)} / 30:00 · 金币 ${gold} · 击杀 ${kills}`;
   overlay.classList.remove("hidden");
   showOnly(loseP);
   hud.classList.add("hidden");

@@ -25,7 +25,7 @@ export default function GallerySection() {
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center">
         <div className="px-6 md:px-12 lg:px-16 mb-8 md:mb-10">
           <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">
-            GALLERY · FILM STRIP
+            {lang === 'zh' ? '相册 · 胶片' : 'GALLERY · FILM STRIP'}
           </p>
           <h2 className="font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3]">
             {t.galleryTitle}

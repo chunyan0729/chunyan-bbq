@@ -32,10 +32,12 @@ export default function CraftSection() {
             transform: `translateY(${(p - 0.5) * -80}px) rotate(${heat * -6}deg)`,
           }}
         >
-          FIRE
+          {lang === 'zh' ? '火' : 'FIRE'}
         </div>
 
-        <p className="relative text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin z-10">CRAFT</p>
+        <p className="relative text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin z-10">
+          {lang === 'zh' ? '烤法' : 'CRAFT'}
+        </p>
         <h2 className="relative z-10 font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3] mb-2">
           {t.craftTitle}
         </h2>
@@ -43,8 +45,8 @@ export default function CraftSection() {
 
         <div className="relative z-10 mb-10 max-w-xl">
           <div className="flex justify-between text-[10px] tracking-[0.2em] uppercase text-white/35 font-latin mb-2">
-            <span>COLD COAL</span>
-            <span>WHITE ASH</span>
+            <span>{lang === 'zh' ? '冷炭' : 'COLD COAL'}</span>
+            <span>{lang === 'zh' ? '白灰' : 'WHITE ASH'}</span>
           </div>
           <div className="h-1.5 bg-white/10 overflow-hidden">
             <div

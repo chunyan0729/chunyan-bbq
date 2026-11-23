@@ -67,14 +67,18 @@ export default function MenuSection() {
       <div className="overflow-hidden border-y border-[#ff4d1a]/25 py-3 px-2">
         <div className="marquee-track flex whitespace-nowrap gap-10 font-latin text-[12vw] md:text-[6vw] text-[#e62314]/25 tracking-tight">
           {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i}>CHUNYAN SELECT · 纯言精选 · 五条花焦香大串 · </span>
+            <span key={i}>
+              {lang === 'zh' ? '纯言精选 · 五条花焦香大串 · ' : 'CHUNYAN SELECT · FIVE SKEWERS · '}
+            </span>
           ))}
         </div>
       </div>
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-6 md:px-12 lg:px-16 pt-16 md:pt-24 pb-8">
         <div>
-          <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">MENU</p>
+          <p className="text-[10px] tracking-[0.3em] uppercase text-[#ff4d1a] mb-3 font-latin">
+            {lang === 'zh' ? '菜单' : 'MENU'}
+          </p>
           <h2 className="font-display text-[12vw] md:text-[6vw] leading-[0.9] text-[#f5e6d3]">{t.menuTitle}</h2>
           <p className="mt-4 text-sm text-[#f5e6d3]/55 font-body max-w-md">{t.menuSub}</p>
         </div>

@@ -37,8 +37,8 @@ export default function Navbar() {
         </a>
 
         <div className="text-center hidden sm:block text-[10px] md:text-xs tracking-[0.15em] uppercase text-white leading-tight">
-          <div className="font-latin">VOLUME 01</div>
-          <div className="opacity-50">MMXXVI</div>
+          <div className="font-latin">{lang === 'zh' ? '卷一' : 'VOLUME 01'}</div>
+          <div className="opacity-50">{lang === 'zh' ? '二〇二六' : 'MMXXVI'}</div>
         </div>
 
         <div className="text-center hidden md:block text-[10px] md:text-xs tracking-[0.15em] uppercase text-white leading-tight">
@@ -135,7 +135,7 @@ export default function Navbar() {
           >
             <div>
               <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1.5">
-                Location
+                {lang === 'zh' ? '地点' : 'Location'}
               </div>
               <div className="text-xs text-white/50 font-light leading-relaxed font-body">
                 {t.location}
@@ -143,14 +143,14 @@ export default function Navbar() {
             </div>
             <div>
               <div className="text-[10px] tracking-[0.25em] uppercase text-white/30 mb-1.5">
-                Social
+                {lang === 'zh' ? '社交' : 'Social'}
               </div>
               <div className="text-xs text-white/50 font-light font-body">
                 {t.social}
               </div>
             </div>
             <div className="hidden sm:block text-[10px] tracking-[0.2em] uppercase text-white/20">
-              © {t.brand} MMXXVI
+              © {t.brand} {lang === 'zh' ? '二〇二六' : 'MMXXVI'}
             </div>
           </div>
         </div>

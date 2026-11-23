@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASHLINE RAID — FPS</title>
+  <title>灰线突袭 — 射击</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" />
   <style>
 :root {
   --ink: #e8dfd0;
@@ -17,7 +17,7 @@
   --ok: #7a9e5a;
   --panel: rgba(14, 16, 20, 0.92);
   --line: rgba(196, 165, 116, 0.3);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Noto Sans SC", "IBM Plex Sans", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #0e1014; color: var(--ink); }
@@ -39,7 +39,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0e1014; c
 #hud {
   position: absolute; inset: 0; display: flex; justify-content: space-between;
   padding: 1rem 1.25rem; pointer-events: none; z-index: 3;
-  font-family: "Barlow Condensed", sans-serif; letter-spacing: 0.05em;
+  font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; letter-spacing: 0.05em;
 }
 #hud.hidden { display: none; }
 .hud-left, .hud-right, .hud-center { display: flex; flex-direction: column; gap: 0.15rem; }
@@ -48,16 +48,16 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0e1014; c
 #dmg { color: #c4a574; font-size: 0.9rem; }
 .hp-wrap { width: min(280px, 36vw); height: 8px; background: #0006; border: 1px solid var(--line); }
 #hp { height: 100%; width: 100%; background: linear-gradient(90deg, #6b7a4e, #c4a574); }
-#obj { margin-top: 0.4rem; font-family: "IBM Plex Sans", sans-serif; font-size: 0.85rem; color: var(--muted); letter-spacing: 0; }
+#obj { margin-top: 0.4rem; font-family: "Noto Sans SC", "IBM Plex Sans", sans-serif; font-size: 0.85rem; color: var(--muted); letter-spacing: 0; }
 .hint { margin-top: 0.35rem; color: var(--gold); font-weight: 800; animation: pulse 1.1s infinite; }
 .hint.hidden { display: none; }
-.hint kbd { border: 1px solid rgba(226,184,74,0.45); padding: 0 0.3rem; font-family: "IBM Plex Sans", sans-serif; font-size: 0.8rem; }
+.hint kbd { border: 1px solid rgba(226,184,74,0.45); padding: 0 0.3rem; font-family: "Noto Sans SC", "IBM Plex Sans", sans-serif; font-size: 0.8rem; }
 @keyframes pulse { 50% { opacity: 0.5; } }
 #time { font-size: 1.5rem; font-weight: 800; text-align: right; }
 .muted { font-size: 0.7rem; color: var(--muted); text-align: right; }
 .gold { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; font-size: 1.55rem; font-weight: 800; color: var(--gold); margin-top: 0.35rem; }
 .coin { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffe9a0, var(--gold)); display: inline-block; }
-.kills { text-align: right; color: var(--muted); font-family: "IBM Plex Sans", sans-serif; font-size: 0.85rem; letter-spacing: 0; margin-top: 0.25rem; }
+.kills { text-align: right; color: var(--muted); font-family: "Noto Sans SC", "IBM Plex Sans", sans-serif; font-size: 0.85rem; letter-spacing: 0; margin-top: 0.25rem; }
 
 .overlay, .shop {
   position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
@@ -68,15 +68,15 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0e1014; c
   width: min(520px, 92%); max-height: 90%; overflow: auto;
   background: var(--panel); border: 1px solid var(--line); padding: 1.6rem 1.4rem;
 }
-.eyebrow { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--accent); margin-bottom: 0.5rem; }
+.eyebrow { font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--accent); margin-bottom: 0.5rem; }
 .eyebrow.ok { color: var(--ok); }
 .eyebrow.bad { color: var(--danger); }
-h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 0.9; margin-bottom: 0.7rem; }
-h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 0.5rem; }
+h1 { font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(2.8rem, 8vw, 4.6rem); line-height: 0.9; margin-bottom: 0.7rem; }
+h2 { font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 0.5rem; }
 .tag, .blurb { color: var(--muted); margin-bottom: 1rem; line-height: 1.4; }
 .btn {
   appearance: none; border: 1px solid #c4a574; background: transparent; color: var(--ink);
-  font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.14em;
+  font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.14em;
   font-size: 1.05rem; padding: 0.7rem 1.2rem; cursor: pointer;
 }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1208; }
@@ -93,9 +93,9 @@ kbd { display: inline-block; min-width: 1.3rem; padding: 0.1rem 0.3rem; margin-r
   display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center;
   border: 1px solid var(--line); padding: 0.7rem 0.8rem; background: #ffffff06;
 }
-.shop-item h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.05em; }
+.shop-item h3 { font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; letter-spacing: 0.05em; }
 .shop-item .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
-.shop-item .price { color: var(--gold); font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-align: right; margin-bottom: 0.3rem; }
+.shop-item .price { color: var(--gold); font-family: "Noto Sans SC", "Barlow Condensed", sans-serif; font-weight: 800; text-align: right; margin-bottom: 0.3rem; }
 
   </style>
 </head>
@@ -105,60 +105,60 @@ kbd { display: inline-block; min-width: 1.3rem; padding: 0.1rem 0.3rem; margin-r
     <div id="crosshair" class="hidden"></div>
     <div id="hud" class="hidden">
       <div class="hud-left">
-        <div class="brand">ASHLINE FPS</div>
-        <div id="weapon">SIDEARM</div>
-        <div id="dmg">DMG 14</div>
+        <div class="brand">灰线射击</div>
+        <div id="weapon">手枪</div>
+        <div id="dmg">伤害 14</div>
       </div>
       <div class="hud-center">
         <div class="hp-wrap"><div id="hp"></div></div>
-        <div id="obj">Endless — survive 30:00</div>
-        <div id="shop-hint" class="hint hidden">Near Armory — press <kbd>F</kbd></div>
+        <div id="obj">无尽模式 · 撑过 30:00</div>
+        <div id="shop-hint" class="hint hidden">靠近军火库 · 按 <kbd>F</kbd></div>
       </div>
       <div class="hud-right">
         <div id="time">30:00</div>
-        <div class="muted">TIME LEFT</div>
+        <div class="muted">剩余时间</div>
         <div class="gold"><span class="coin"></span><span id="gold">0</span></div>
-        <div class="muted">GOLD</div>
-        <div id="kills" class="kills">0 kills</div>
+        <div class="muted">金币</div>
+        <div id="kills" class="kills">击杀 0</div>
       </div>
     </div>
     <div id="shop" class="shop hidden">
       <div class="panel">
         <header>
           <div>
-            <p class="eyebrow">FIELD ARMORY</p>
-            <h2>BUY GUNS</h2>
+            <p class="eyebrow">野战军火库</p>
+            <h2>购买枪械</h2>
           </div>
           <div class="gold"><span class="coin"></span><span id="shop-gold">0</span></div>
         </header>
-        <p class="blurb">1 kill = 1 gold. First upgrade costs 10.</p>
+        <p class="blurb">击杀 1 得 1 金币。第一把升级要 10 金币。</p>
         <div id="shop-list"></div>
-        <button type="button" id="btn-shop-close" class="btn">CLOSE (F / Esc)</button>
+        <button type="button" id="btn-shop-close" class="btn">关闭（F / Esc）</button>
       </div>
     </div>
     <div id="overlay" class="overlay">
       <div class="panel" id="menu">
-        <p class="eyebrow">FAST FPS BUILD</p>
-        <h1>ASHLINE<br />RAID</h1>
-        <p class="tag">Low-poly undead FPS. Farm gold, buy guns, survive 30 minutes.</p>
-        <button type="button" id="btn-start" class="btn primary">CLICK TO DEPLOY</button>
+        <p class="eyebrow">快节奏射击</p>
+        <h1>灰线<br />突袭</h1>
+        <p class="tag">低多边形丧尸射击。攒金币，买枪，撑过三十分钟。</p>
+        <button type="button" id="btn-start" class="btn primary">点击出击</button>
         <ul class="controls">
-          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move · <kbd>Mouse</kbd> Look</li>
-          <li><kbd>Click</kbd> Fire · <kbd>Space</kbd> Jump · <kbd>F</kbd> Shop</li>
-          <li>Pointer lock required — click canvas after deploy</li>
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>鼠标</kbd> 转向</li>
+          <li><kbd>点击</kbd> 开火 · <kbd>空格</kbd> 跳跃 · <kbd>F</kbd> 商店</li>
+          <li>需要锁定鼠标 — 出击后点击画面</li>
         </ul>
       </div>
       <div class="panel hidden" id="win">
-        <p class="eyebrow ok">SESSION COMPLETE</p>
-        <h2>30:00 SURVIVED</h2>
+        <p class="eyebrow ok">本局完成</p>
+        <h2>撑过 30:00</h2>
         <p id="win-stats"></p>
-        <button type="button" id="btn-win" class="btn primary">RUN AGAIN</button>
+        <button type="button" id="btn-win" class="btn primary">再来一局</button>
       </div>
       <div class="panel hidden" id="lose">
-        <p class="eyebrow bad">OPERATOR DOWN</p>
-        <h2>OVERRUN</h2>
+        <p class="eyebrow bad">操作员倒下</p>
+        <h2>被淹没</h2>
         <p id="lose-stats"></p>
-        <button type="button" id="btn-lose" class="btn primary">RETRY</button>
+        <button type="button" id="btn-lose" class="btn primary">重试</button>
       </div>
     </div>
   </div>
@@ -166,12 +166,12 @@ kbd { display: inline-block; min-width: 1.3rem; padding: 0.1rem 0.3rem; margin-r
   <script>
 const SESSION_MAX = 30 * 60;
 const WEAPONS = {
-  sidearm: { id: "sidearm", name: "SIDEARM", cost: 0, damage: 14, fireRate: 0.28, color: 0xc4a574, desc: "Starter pistol" },
-  smg: { id: "smg", name: "VECTOR SMG", cost: 10, damage: 9, fireRate: 0.07, color: 0x8fb36a, desc: "First upgrade · ~10 kills" },
-  shotgun: { id: "shotgun", name: "BREACHER", cost: 18, damage: 11, fireRate: 0.55, pellets: 6, spread: 0.12, color: 0xc44b3a, desc: "Pellet shredder" },
-  rifle: { id: "rifle", name: "CARBINE", cost: 28, damage: 28, fireRate: 0.14, color: 0x6aa3c4, desc: "Hard hits" },
-  lmg: { id: "lmg", name: "SAW", cost: 42, damage: 18, fireRate: 0.05, color: 0xd9772a, desc: "High volume" },
-  rail: { id: "rail", name: "RAIL SPIKE", cost: 60, damage: 70, fireRate: 0.7, color: 0xd4e4ff, desc: "Titan punch" },
+  sidearm: { id: "sidearm", name: "手枪", cost: 0, damage: 14, fireRate: 0.28, color: 0xc4a574, desc: "初始配枪" },
+  smg: { id: "smg", name: "冲锋枪", cost: 10, damage: 9, fireRate: 0.07, color: 0x8fb36a, desc: "第一把升级 · 约十次击杀" },
+  shotgun: { id: "shotgun", name: "霰弹枪", cost: 18, damage: 11, fireRate: 0.55, pellets: 6, spread: 0.12, color: 0xc44b3a, desc: "散弹撕裂" },
+  rifle: { id: "rifle", name: "卡宾枪", cost: 28, damage: 28, fireRate: 0.14, color: 0x6aa3c4, desc: "单发重击" },
+  lmg: { id: "lmg", name: "机枪", cost: 42, damage: 18, fireRate: 0.05, color: 0xd9772a, desc: "持续倾泻" },
+  rail: { id: "rail", name: "磁轨钉", cost: 60, damage: 70, fireRate: 0.7, color: 0xd4e4ff, desc: "泰坦一击" },
 };
 const SHOP_ORDER = ["sidearm", "smg", "shotgun", "rifle", "lmg", "rail"];
 const ZTYPES = {
@@ -322,23 +322,23 @@ function updateHud() {
   const left = Math.max(0, SESSION_MAX - playTime);
   el.hp.style.width = `${clamp((player.hp / player.maxHp) * 100, 0, 100)}%`;
   el.weapon.textContent = w.name;
-  el.dmg.textContent = `DMG ${w.damage}${w.pellets ? ` ×${w.pellets}` : ""}`;
+  el.dmg.textContent = `伤害 ${w.damage}${w.pellets ? ` ×${w.pellets}` : ""}`;
   el.gold.textContent = String(gold);
   el.shopGold.textContent = String(gold);
-  el.kills.textContent = `${kills} kills`;
+  el.kills.textContent = `击杀 ${kills}`;
   el.time.textContent = formatTime(left);
   el.time.style.color = left <= 60 ? "#c44b3a" : left <= 180 ? "#d9772a" : "";
-  if (boss && boss.hp > 0) el.obj.textContent = `TITAN SPIKE — ${Math.ceil(boss.hp)} HP (optional)`;
+  if (boss && boss.hp > 0) el.obj.textContent = `泰坦钉 — ${Math.ceil(boss.hp)} 点生命（可选）`;
   else {
     const thr = threatLevel();
     el.obj.textContent =
       thr < 0.55
-        ? "Endless — farm ~10 gold for VECTOR SMG"
+        ? "无尽模式 · 攒约 10 金币换冲锋枪"
         : thr < 1.2
-          ? "Packs thickening — upgrade at Armory"
+          ? "尸群变密 · 去军火库升级"
           : thr < 2.2
-            ? "Heavy waves — survive to 30:00"
-            : "Peak outbreak — hold the line";
+            ? "重压波次 · 撑到 30:00"
+            : "爆发顶点 · 守住防线";
   }
   shopHint.classList.toggle("hidden", !nearShop || state === "shop");
 }
@@ -350,12 +350,12 @@ function renderShop() {
     const has = owned.has(id);
     const row = document.createElement("div");
     row.className = "shop-item";
-    row.innerHTML = `<div><h3>${def.name}</h3><div class="meta">DMG ${def.damage}${def.pellets ? ` ×${def.pellets}` : ""} · ${(1 / def.fireRate).toFixed(1)}/s — ${def.desc}</div></div><div><div class="price">${has ? "OWNED" : def.cost + " GOLD"}</div></div>`;
+    row.innerHTML = `<div><h3>${def.name}</h3><div class="meta">伤害 ${def.damage}${def.pellets ? ` ×${def.pellets}` : ""} · ${(1 / def.fireRate).toFixed(1)}/秒 — ${def.desc}</div></div><div><div class="price">${has ? "已拥有" : def.cost + " 金币"}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn " + (has ? "owned" : "buy");
     if (has) {
-      btn.textContent = weaponId === id ? "EQUIPPED" : "EQUIP";
+      btn.textContent = weaponId === id ? "已装备" : "装备";
       btn.disabled = weaponId === id;
       btn.onclick = () => {
         weaponId = id;
@@ -364,7 +364,7 @@ function renderShop() {
         updateHud();
       };
     } else {
-      btn.textContent = "BUY";
+      btn.textContent = "购买";
       btn.disabled = gold < def.cost;
       btn.onclick = () => {
         if (gold < def.cost) return;
@@ -410,7 +410,7 @@ function endTimeUp() {
   state = "win";
   document.exitPointerLock?.();
   closeShopQuiet();
-  el.winStats.textContent = `Survived 30:00 · Gold: ${gold} · Kills: ${kills}`;
+  el.winStats.textContent = `撑过 30:00 · 金币 ${gold} · 击杀 ${kills}`;
   overlay.classList.remove("hidden");
   showOnly(winP);
   hud.classList.add("hidden");
@@ -420,7 +420,7 @@ function endLose() {
   state = "lose";
   document.exitPointerLock?.();
   closeShopQuiet();
-  el.loseStats.textContent = `Time ${formatTime(playTime)} / 30:00 · Gold: ${gold} · Kills: ${kills}`;
+  el.loseStats.textContent = `时间 ${formatTime(playTime)} / 30:00 · 金币 ${gold} · 击杀 ${kills}`;
   overlay.classList.remove("hidden");
   showOnly(loseP);
   hud.classList.add("hidden");
